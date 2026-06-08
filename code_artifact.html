@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินดัชนีคุณธรรมและจริยธรรมสำหรับพลเมืองยุคดิจิทัล</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        h1, h2, h3, h4, .font-kanit {
+            font-family: 'Kanit', sans-serif;
+        }
+        /* Custom smooth transition */
+        .page-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Printable area setup for certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-certificate, #printable-certificate * {
+                visibility: visible;
+            }
+            #printable-certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 transition-all duration-300 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center justify-between w-full sm:w-auto">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-gradient-to-tr from-indigo-600 to-violet-500 text-white rounded-xl shadow-md shadow-indigo-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-800 tracking-tight leading-none">Modern Virtue & Ethics</h1>
+                        <span class="text-xs text-slate-500 font-medium">แบบประเมินดัชนีคุณธรรมจริยธรรมพลเมืองดิจิทัล</span>
+                    </div>
+                </div>
+                <!-- Mobile Database Sync Indicator -->
+                <div id="db-indicator-mobile" class="sm:hidden flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-400 text-[10px] font-kanit font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Connecting
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+                <!-- Header progress indicator -->
+                <div id="header-progress" class="hidden items-center gap-3 w-full sm:w-auto">
+                    <span class="text-sm font-semibold text-indigo-600 font-kanit whitespace-nowrap" id="header-progress-text">ข้อ 1 / 20</span>
+                    <div class="w-full sm:w-40 bg-slate-200 rounded-full h-2">
+                        <div id="header-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+                <!-- Desktop Database Sync Indicator -->
+                <div id="db-indicator" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-400 text-xs font-kanit font-medium shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-slate-300 inline-block"></span> <span>Connecting Database</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+        
+        <!-- STEP 1: Landing Page (Intro) -->
+        <div id="step-intro" class="page-transition block bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-xl shadow-slate-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+            
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-600 font-kanit text-xs font-semibold rounded-full uppercase tracking-wider">ระบบคลาวด์ซิงค์เรียลไทม์</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-4 leading-tight">แบบประเมินดัชนีคุณธรรมและจริยธรรม<br class="hidden sm:inline"/><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-500">สำหรับพลเมืองยุคดิจิทัล</span></h2>
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    แบบประเมินจำนวน 20 ข้อนี้ ได้รับการออกแบบขึ้นมาอย่างเป็นระบบโดยประสานหลักการพัฒนาจริยธรรม ทั้งมิติปัญญา อารมณ์ความรู้สึก และพฤติกรรมการปฏิบัติจริง เข้ากับบริบททางสังคมปัจจุบัน เพื่อสะท้อนความเป็นตัวคุณในฐานะพลเมืองดิจิทัล
+                </p>
+            </div>
+
+            <!-- Instructions Card -->
+            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 mb-8">
+                <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    คำชี้แจงและวิธีการทำแบบประเมิน
+                </h3>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                    โปรดอ่านสถานการณ์จำลองในแต่ละข้อ แล้วเลือกตัวเลือกที่ <strong class="text-slate-900">"ตรงกับความเป็นจริงที่คุณปฏิบัติหรือตัดสินใจเลือกทำมากที่สุด"</strong> เพื่อให้ได้ผลลัพธ์ที่สะท้อนตัวตนของคุณได้อย่างถูกต้องแม่นยำที่สุด
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200/60 flex items-start gap-2.5 shadow-sm">
+                        <span class="w-6 h-6 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center font-bold text-xs shrink-0">ก</span>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-700">1 คะแนน</p>
+                            <p class="text-[11px] text-slate-500">เน้นประโยชน์ตนเอง หรือปล่อยผ่านตามสถานการณ์</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200/60 flex items-start gap-2.5 shadow-sm">
+                        <span class="w-6 h-6 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center font-bold text-xs shrink-0">ข</span>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-700">2 คะแนน</p>
+                            <p class="text-[11px] text-slate-500">ทำตามเกณฑ์ยืดหยุ่น ยึดบริบทหรือทำเฉพาะเมื่อมีคนเห็น</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200/60 flex items-start gap-2.5 shadow-sm">
+                        <span class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center font-bold text-xs shrink-0">ค</span>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-700">3 คะแนน</p>
+                            <p class="text-[11px] text-slate-500">ยึดมั่นในหน้าที่ มโนธรรม และความถูกต้องอย่างสากล</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Name entry form -->
+            <div class="max-w-md mx-auto mb-8">
+                <label for="username" class="block text-sm font-semibold text-slate-700 mb-2 font-kanit">กรุณาระบุชื่อหรือนามแฝงของคุณเพื่อบันทึกสถิติและรับเกียรติบัตร</label>
+                <input type="text" id="username" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 text-center text-lg font-kanit font-medium text-slate-800 placeholder-slate-400" placeholder="ระบุชื่อของคุณที่นี่...">
+            </div>
+
+            <!-- Start Action Button -->
+            <div class="text-center">
+                <button id="btn-start" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-kanit font-semibold text-base px-8 py-4 rounded-xl shadow-lg shadow-indigo-100 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
+                    <span>เริ่มต้นทำแบบประเมิน</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Assessment Session -->
+        <div id="step-quiz" class="page-transition hidden bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-100 overflow-hidden">
+            <!-- Category Header -->
+            <div class="bg-slate-50 border-b border-slate-100 p-4 sm:px-6 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-semibold text-indigo-600 font-kanit tracking-wide uppercase" id="category-badge">หมวดที่ 1: มโนธรรมและความซื่อสัตย์ในชีวิตประจำวัน</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-400 font-kanit" id="progress-indicator">1 / 20</span>
+            </div>
+
+            <!-- Question Slider Container -->
+            <div class="p-6 sm:p-8 min-h-[220px] flex flex-col justify-center">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6" id="question-text">
+                    <!-- Loaded dynamically -->
+                </h3>
+                
+                <!-- Choices Section -->
+                <div class="space-y-3" id="options-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Action Controls Footer -->
+            <div class="bg-slate-50 border-t border-slate-100 p-4 sm:px-6 flex items-center justify-between">
+                <button id="btn-prev" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold font-kanit text-slate-500 hover:text-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>ย้อนกลับ</span>
+                </button>
+                <button id="btn-next" class="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold font-kanit text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none rounded-lg transition-colors shadow-md shadow-indigo-100">
+                    <span>ถัดไป</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Result Dashboard -->
+        <div id="step-result" class="page-transition hidden space-y-6">
+            
+            <!-- Result Main Card -->
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-xl shadow-slate-100 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2" id="result-bar-color"></div>
+
+                <div class="text-center max-w-lg mx-auto mb-8">
+                    <span class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 font-kanit text-xs font-semibold rounded-full uppercase tracking-wider" id="result-greeting">ระบบบันทึกคำตอบขึ้นฐานข้อมูลสำเร็จแล้ว!</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-2 font-kanit">วิเคราะห์ผลลัพธ์จริยธรรมของคุณ</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-8">
+                    <!-- Gauge Score -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center p-4">
+                        <div class="relative w-44 h-44 flex items-center justify-center">
+                            <!-- Custom Circular Progress Gauge -->
+                            <svg class="absolute transform -rotate-90 w-full h-full" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="10" fill="transparent" />
+                                <circle id="score-gauge-ring" cx="50" cy="50" r="40" stroke="#6366f1" stroke-width="10" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-1000 ease-out" />
+                            </svg>
+                            <div class="text-center z-10">
+                                <span class="block text-4xl sm:text-5xl font-black text-slate-900 font-kanit leading-none" id="score-text">0</span>
+                                <span class="block text-xs font-semibold text-slate-400 font-kanit mt-1 uppercase tracking-wider">เต็ม 60 คะแนน</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <span class="text-xs text-slate-400">ชื่อผู้ทำแบบประเมิน:</span>
+                            <p class="font-kanit font-bold text-slate-800 text-base" id="result-username-text">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Persona Description -->
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-lg font-bold font-kanit" id="persona-badge-el">
+                            <!-- Loaded Dynamically -->
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm font-kanit uppercase tracking-wider mb-1">คำทำนายตัวตนคุณจรรยา</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed" id="persona-description">
+                                <!-- Loaded Dynamically -->
+                            </p>
+                        </div>
+                        <hr class="border-slate-100">
+                        <div>
+                            <h4 class="font-bold text-indigo-600 text-sm font-kanit uppercase tracking-wider mb-1">คำแนะนำในการพัฒนา</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed" id="persona-advice">
+                                <!-- Loaded Dynamically -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimension Progress Breakdown -->
+                <div class="border-t border-slate-100 pt-8">
+                    <h3 class="text-base font-bold text-slate-900 font-kanit mb-5 text-center sm:text-left flex items-center justify-center sm:justify-start gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                        </svg>
+                        คะแนนวิเคราะห์เชิงลึกแยกรายมิติ (มิติละ 15 คะแนนเต็ม)
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Dim 1 -->
+                        <div class="bg-slate-50/60 border border-slate-100 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-slate-700">1. มโนธรรมและความซื่อสัตย์ในชีวิตฯ</span>
+                                <span class="text-xs font-bold font-kanit text-indigo-600" id="dim-score-1">0/15</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div id="dim-bar-1" class="bg-indigo-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Dim 2 -->
+                        <div class="bg-slate-50/60 border border-slate-100 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-slate-700">2. จรรยาบรรณ ความโปร่งใส และการทำงาน</span>
+                                <span class="text-xs font-bold font-kanit text-indigo-600" id="dim-score-2">0/15</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div id="dim-bar-2" class="bg-indigo-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Dim 3 -->
+                        <div class="bg-slate-50/60 border border-slate-100 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-slate-700">3. จริยธรรมบนโลกออนไลน์และเทคโนโลยี</span>
+                                <span class="text-xs font-bold font-kanit text-indigo-600" id="dim-score-3">0/15</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div id="dim-bar-3" class="bg-indigo-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Dim 4 -->
+                        <div class="bg-slate-50/60 border border-slate-100 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-slate-700">4. ความรับผิดชอบต่อสังคมและพลเมืองโลก</span>
+                                <span class="text-xs font-bold font-kanit text-indigo-600" id="dim-score-4">0/15</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div id="dim-bar-4" class="bg-indigo-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Operations -->
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 border-t border-slate-100 pt-6">
+                    <button id="btn-scroll-cert" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-kanit font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>รับเกียรติบัตรของคุณ</span>
+                    </button>
+                    <button id="btn-reset" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-slate-300 hover:bg-slate-50 text-slate-600 hover:text-slate-800 font-kanit font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5" />
+                        </svg>
+                        <span>ทำแบบประเมินใหม่อีกครั้ง</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GLOBAL STATISTICS CARD (Cloud Integrated) -->
+            <div id="stats-section" class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-100">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 font-kanit">สถิติจากพลเมืองดิจิทัลทั้งหมด</h2>
+                        <p class="text-xs text-slate-400">อัปเดตแบบเรียลไทม์จากระบบคลาวด์</p>
+                    </div>
+                </div>
+
+                <!-- Scoreboard Overview Grid -->
+                <div class="grid grid-cols-2 gap-4 mb-6 text-center">
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl">
+                        <span class="block text-slate-400 text-xs font-kanit uppercase">ผู้เข้าประเมินทั้งหมด</span>
+                        <span id="stats-total-users" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-kanit">--</span>
+                        <span class="text-xs text-slate-400 block mt-0.5">คน</span>
+                    </div>
+                    <div class="bg-indigo-50/40 border border-indigo-100/50 p-4 rounded-xl">
+                        <span class="block text-slate-400 text-xs font-kanit uppercase">คะแนนเฉลี่ยทั่วโลก</span>
+                        <span id="stats-avg-score" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 font-kanit">--</span>
+                        <span class="text-xs text-slate-400 block mt-0.5">จาก 60 คะแนน</span>
+                    </div>
+                </div>
+
+                <!-- Persona Distribution -->
+                <div class="space-y-4 mb-8">
+                    <h3 class="text-sm font-semibold text-slate-700 font-kanit">สัดส่วนกลุ่มตัวตนจริยธรรม (%)</h3>
+                    
+                    <!-- Survival Mode Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-medium">
+                            <span class="text-rose-600">🏃💨 สาย "เน้นเอาตัวรอด"</span>
+                            <span id="stats-survival-text" class="text-slate-500">0 คน (0%)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                            <div id="stats-survival-bar" class="bg-rose-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Situational Ethics Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-medium">
+                            <span class="text-amber-600">🌊🧭 สาย "ยืดหยุ่นตามน้ำ"</span>
+                            <span id="stats-situational-text" class="text-slate-500">0 คน (0%)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                            <div id="stats-situational-bar" class="bg-amber-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ethical Beacon Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-medium">
+                            <span class="text-emerald-600">🌟🛡️ สาย "ทองแท้ไม่กลัวไฟ"</span>
+                            <span id="stats-beacon-text" class="text-slate-500">0 คน (0%)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                            <div id="stats-beacon-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Users List -->
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-700 font-kanit mb-3 flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        ผู้ทำแบบประเมินล่าสุด
+                    </h3>
+                    <div id="stats-recent-list" class="space-y-2 max-h-[280px] overflow-y-auto pr-1">
+                        <div class="text-center py-6 text-slate-400 text-xs">กำลังโหลดรายชื่อผู้ร่วมประเมิน...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIGITAL CERTIFICATE CARD -->
+            <div id="certificate-section" class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-xl shadow-slate-100 overflow-hidden relative">
+                <div class="text-center max-w-lg mx-auto mb-6">
+                    <h2 class="text-xl font-bold text-slate-800 font-kanit">เกียรติบัตรดิจิทัล</h2>
+                    <p class="text-xs text-slate-500 mt-1">เกียรติบัตรของคุณพร้อมสำหรับการพิมพ์หรือบันทึกภาพเก็บไว้เป็นที่ระลึก</p>
+                </div>
+
+                <!-- Live Printable Certificate Box -->
+                <div id="printable-certificate" class="max-w-2xl mx-auto border-8 border-double border-indigo-900 bg-amber-50/10 p-6 sm:p-10 text-center relative rounded-xl shadow-inner overflow-hidden">
+                    <!-- Certificate Background Embellishments -->
+                    <div class="absolute -top-12 -left-12 w-32 h-32 rounded-full border-4 border-indigo-500/10"></div>
+                    <div class="absolute -bottom-12 -right-12 w-32 h-32 rounded-full border-4 border-indigo-500/10"></div>
+                    
+                    <!-- Emblem SVG -->
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-16 h-16 text-indigo-950" viewBox="0 0 100 100">
+                            <polygon points="50,10 85,25 85,60 50,90 15,60 15,25" fill="none" stroke="currentColor" stroke-width="4" />
+                            <circle cx="50" cy="48" r="18" fill="none" stroke="currentColor" stroke-width="3" />
+                            <path d="M45,48 L49,52 L57,44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <h1 class="text-xl sm:text-2xl font-bold font-kanit text-indigo-950 tracking-wider">เกียรติบัตรผู้ผ่านการประเมิน</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-kanit tracking-widest uppercase mt-1">Modern Virtue & Ethics Framework</p>
+                    
+                    <div class="my-6">
+                        <p class="text-xs text-slate-400 font-kanit">เกียรติบัตรฉบับนี้มอบให้เพื่อแสดงว่า</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold font-kanit text-slate-800 border-b border-indigo-100 pb-2 max-w-sm mx-auto mt-2 italic" id="cert-name">คุณสมชาย ยอดคุณธรรม</h2>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                        ได้ผ่านการทำแบบประเมินดัชนีคุณธรรมและจริยธรรมสำหรับพลเมืองยุคดิจิทัลอย่างครบถ้วน <br>
+                        ด้วยคะแนนรวมความตระหนักรู้และแนวปฏิบัติในเกณฑ์มาตรฐาน
+                    </p>
+
+                    <!-- Persona Badge & Score inside certificate -->
+                    <div class="my-6 inline-flex items-center gap-3 bg-white px-5 py-2.5 rounded-lg border border-slate-200/80 shadow-sm">
+                        <div>
+                            <span class="block text-[10px] text-slate-400 font-kanit">ระดับตัวตนจริยธรรม</span>
+                            <span class="text-xs font-bold text-slate-800 font-kanit" id="cert-persona">สายยืดหยุ่นตามน้ำ (Situational Ethics)</span>
+                        </div>
+                        <div class="w-px h-8 bg-slate-200"></div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400 font-kanit">คะแนนสอบ</span>
+                            <span class="text-xs font-bold text-indigo-700 font-kanit" id="cert-score">45 / 60</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end mt-6 text-slate-500 max-w-lg mx-auto">
+                        <div class="text-left">
+                            <span class="block text-[10px] text-slate-400">ประเมิน ณ วันที่</span>
+                            <span class="text-xs font-semibold font-kanit" id="cert-date">8 มิถุนายน 2026</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[10px] text-indigo-300 font-kanit italic mb-1">Modern Virtue Board</span>
+                            <div class="w-24 h-px bg-indigo-200 mx-auto"></div>
+                            <span class="block text-[9px] text-slate-400 mt-1">คณะกรรมการผู้พัฒนา</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center gap-3">
+                    <button id="btn-print" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-kanit font-semibold text-xs px-5 py-2.5 rounded-lg shadow-md transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>พิมพ์เกียรติบัตร (Print / PDF)</span>
+                    </button>
+                    <p class="text-center text-[11px] text-slate-400 flex items-center justify-center">
+                        * สำหรับอุปกรณ์มือถือ สามารถแคปหน้าจอเก็บรักษาภาพถ่ายไว้ได้
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 w-full">
+        <p>© 2026 ระบบการทดสอบจรรยาคุณธรรมและจริยธรรม สำหรับพลเมืองแห่งโลกยุคดิจิทัลศตวรรษที่ 21</p>
+        <p class="mt-1">พัฒนาตามหลักวิชาการสากล จริยวิเคราะห์และสถิติค่านิยมสังคมปัจจุบัน</p>
+    </footer>
+
+    <!-- Firebase JS Modules and Application Logic -->
+    <script type="module">
+        // Import Firebase JS libraries
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Configuration Setup
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let auth = null;
+        let isFirebaseAvailable = false;
+
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                isFirebaseAvailable = true;
+            } catch (e) {
+                console.error("Failed to parse Firebase config:", e);
+            }
+        }
+
+        // Data Questions Set
+        const questions = [
+            {
+                id: 1, category: 1, categoryName: "หมวดที่ 1: มโนธรรมและความซื่อสัตย์ในชีวิตประจำวัน",
+                text: "เมื่อคุณซื้อของแล้วพ่อค้าแม่ค้าทอนเงินผิดเกินมาให้คุณ 50 บาท ในช่วงที่ร้านกำลังวุ่นวาย",
+                options: [
+                    { key: "ก", text: "เก็บไว้ทันที ถือเป็นโชคดีหรือความสะเพร่าของร้าน", score: 1 },
+                    { key: "ข", text: "ดูก่อนว่าเป็นร้านใหญ่หรือร้านเล็ก ถ้าเป็นร้านใหญ่อาจจะเก็บไว้ ถ้าเป็นร้านเล็กค่อยคืน", score: 2 },
+                    { key: "ค", text: "ทักท้วงและส่งคืนทันทีเพราะมโนธรรมบอกว่านั่นไม่ใช่ของเรา", score: 3 }
+                ]
+            },
+            {
+                id: 2, category: 1, categoryName: "หมวดที่ 1: มโนธรรมและความซื่อสัตย์ในชีวิตประจำวัน",
+                text: "คุณแอบขับรถเฉี่ยวชนรถคันอื่นที่จอดอยู่ริมทางในซอยเปลี่ยวตอนกลางดึก ไม่มีกล้องวงจรปิดและไม่มีใครเห็น",
+                options: [
+                    { key: "ก", text: "รีบขับหนีไปทันทีเพื่อหลีกเลี่ยงความรับผิดชอบและค่าใช้จ่าย", score: 1 },
+                    { key: "ข", text: "ลังเลอยู่พักหนึ่ง ถ้าแผลไม่ใหญ่มากอาจจะขับผ่านไป แต่ถ้าแผลใหญ่ค่อยคิดอีกที", score: 2 },
+                    { key: "ค", text: "เขียนโน้ตเบอร์โทรศัพท์ติดต่อทิ้งไว้หน้ารถคันนั้นเพื่อแสดงความรับผิดชอบค่าเสียหาย", score: 3 }
+                ]
+            },
+            {
+                id: 3, category: 1, categoryName: "หมวดที่ 1: มโนธรรมและความซื่อสัตย์ในชีวิตประจำวัน",
+                text: "คุณเจอถังขยะแยกประเภท (ขยะอินทรีย์ ขยะรีไซเคิล ขยะทั่วไป) แต่ในมือคุณมีขยะที่แยกยากและคุณกำลังรีบ",
+                options: [
+                    { key: "ก", text: "ทิ้งลงถังไหนก็ได้ที่ใกล้ที่สุด หรือแอบวางไว้ริมทาง", score: 1 },
+                    { key: "ข", text: "ทิ้งลงถังขยะทั่วไปเพื่อตัดปัญหา โดยไม่พยายามแยก", score: 2 },
+                    { key: "ค", text: "ยอมเสียเวลาสักนิดเพื่อดูว่าควรทิ้งถังไหน หรือเก็บไปแยกทิ้งที่บ้านเพราะรับผิดชอบต่อส่วนรวม", score: 3 }
+                ]
+            },
+            {
+                id: 4, category: 1, categoryName: "หมวดที่ 1: มโนธรรมและความซื่อสัตย์ในชีวิตประจำวัน",
+                text: "ในช่วงเวลาดึกสงัด ไม่มีรถคันอื่นเลยและไม่มีกล้องตรวจจับจราจร คุณขับรถมาเจอสัญญาณไฟแดง",
+                options: [
+                    { key: "ก", text: "ฝ่าไฟแดงไปทันทีเพราะคิดว่าไม่เป็นไรและประหยัดเวลา", score: 1 },
+                    { key: "ข", text: "ชะลอรถดูให้แน่ใจว่าไม่มีรถสวน แล้วค่อย ๆ ขับผ่านไป", score: 2 },
+                    { key: "ค", text: "จอดรอจนกว่าจะไฟเขียว เพราะเคารพกฎกติกาของสังคมเป็นมาตรฐานชีวิต", score: 3 }
+                ]
+            },
+            {
+                id: 5, category: 1, categoryName: "หมวดที่ 1: มโนธรรมและความซื่อสัตย์ในชีวิตประจำวัน",
+                text: "คุณเก็บกระเป๋าสตางค์ที่มีเงินสดจำนวนมากและบัตรประชาชนของเจ้าของได้ในห้างสรรพสินค้า",
+                options: [
+                    { key: "ก", text: "หยิบเงินสดออกแล้วแกล้งทิ้งกระเป๋าไว้ที่เดิม", score: 1 },
+                    { key: "ข", text: "ส่งให้ประชาสัมพันธ์ห้าง แต่ในใจลึก ๆ แอบหวังว่าเจ้าของจะให้รางวัลตอบแทน", score: 2 },
+                    { key: "ค", text: "นำไปส่งตำรวจหรือประชาสัมพันธ์ทันทีเพื่อตามหาเจ้าของ โดยไม่หวังสิ่งตอบแทน", score: 3 }
+                ]
+            },
+            {
+                id: 6, category: 2, categoryName: "หมวดที่ 2: จรรยาบรรณ ความโปร่งใส และการทำงาน",
+                text: "ในการทำงานวิจัยหรือสรุปรายงานสถิติ คุณพบข้อมูลดิบ (Raw Data) บางตัวที่ทำให้ผลลัพธ์ไม่สวยงามและไม่ตรงใจผู้บริหาร",
+                options: [
+                    { key: "ก", text: "บิดเบือนหรือตัดข้อมูลตัวนั้นทิ้งทันที เพื่อให้งานผ่านฉลุยและได้งบประมาณ", score: 1 },
+                    { key: "ข", text: "พยายามหาข้ออ้างทางทฤษฎีมาปัดตกข้อมูลนั้น เพื่อให้ดูแนบเนียนขึ้น", score: 2 },
+                    { key: "ค", text: "นำเสนอข้อมูลสถิติตามความเป็นจริงอย่างโปร่งใส ยึดมั่นในความซื่อสัตย์ต่อข้อมูล (Data Integrity)", score: 3 }
+                ]
+            },
+            {
+                id: 7, category: 2, categoryName: "หมวดที่ 2: จรรยาบรรณ ความโปร่งใส และการทำงาน",
+                text: "คุณเป็นกรรมการประเมินผลงานหรือให้คะแนน แล้วพบว่าหนึ่งในผู้เข้าตรวจเป็นลูกศิษย์คนโปรดหรือคนรู้จัก",
+                options: [
+                    { key: "ก", text: "ให้คะแนนเต็มหรือเอนเอียงให้เป็นพิเศษเพื่อช่วยเหลือพวกพ้อง", score: 1 },
+                    { key: "ข", text: "ให้คะแนนตามเกณฑ์ แต่แอบหาช่องทางช่วยแนะนำคำตอบในส่วนอื่นเพื่อให้ได้เปรียบ", score: 2 },
+                    { key: "ค", text: "ประเมินผลอย่างเที่ยงตรงตามเกณฑ์มาตรฐาน ปราศจากอคติหรือความลำเอียง (Fair Evaluation)", score: 3 }
+                ]
+            },
+            {
+                id: 8, category: 2, categoryName: "หมวดที่ 2: จรรยาบรรณ ความโปร่งใส และการทำงาน",
+                text: "องค์กรของคุณมีช่องว่างทางกฎหมายที่เปิดโอกาสให้คุณจัดซื้อจัดจ้างบริษัทของคนสนิทได้ โดยที่ระบบภายนอกจะไม่มีวันตรวจพบ",
+                options: [
+                    { key: "ก", text: "ใช้ช่องว่างนั้นทันทีเพื่อเอื้อประโยชน์ให้พวกพ้องและตนเอง", score: 1 },
+                    { key: "ข", text: "ดูกระแสในองค์กรก่อน ถ้าคนอื่นก็ทำกันและไม่มีความเสี่ยง ค่อยทำ", score: 2 },
+                    { key: "ค", text: "ปฏิเสธการทำเช่นนั้น และจัดซื้อจัดจ้างตามกระบวนการที่โปร่งใสและตรวจสอบได้ (Accountability)", score: 3 }
+                ]
+            },
+            {
+                id: 9, category: 2, categoryName: "หมวดที่ 2: จรรยาบรรณ ความโปร่งใส และการทำงาน",
+                text: "เพื่อนร่วมงานของคุณแอบนำทรัพยากรของออฟฟิศ (เช่น กระดาษ สิ่งของ เครื่องใช้) กลับไปใช้ประโยชน์ส่วนตัวเป็นประจำ",
+                options: [
+                    { key: "ก", text: "ทำตามบ้างเพราะเห็นว่าใคร ๆ ก็ทำกัน ออฟฟิศรวยอยู่แล้ว", score: 1 },
+                    { key: "ข", text: "เฉย ๆ ไม่สนใจ ถือว่าไม่ใช่เรื่องของเราและไม่อยากผิดใจกับเพื่อน", score: 2 },
+                    { key: "ค", text: "ตักเตือนเพื่อนร่วมงานอย่างสุภาพ หรือแจ้งหัวหน้างานตามความเหมาะสมเพื่อรักษาผลประโยชน์ส่วนรวม", score: 3 }
+                ]
+            },
+            {
+                id: 10, category: 2, categoryName: "หมวดที่ 2: จรรยาบรรณ ความโปร่งใส และการทำงาน",
+                text: "คุณได้รับมอบหมายงานชิ้นสำคัญที่มีกำหนดส่งกระชั้นชิด แต่คุณทำงานไม่ทันกำหนด",
+                options: [
+                    { key: "ก", text: "คัดลอกงานของคนอื่นหรือใช้ AI เจนงานส่งลวก ๆ โดยอ้างว่าเป็นผลงานตัวเองทั้งหมด", score: 1 },
+                    { key: "ข", text: "ส่งงานช้ากว่ากำหนด แล้วสร้างเรื่องโกหกที่น่าเห็นใจขึ้นมาเพื่อให้หัวหน้าไม่ตำหนิ", score: 2 },
+                    { key: "ค", text: "ยืดอกยอมรับผิด แจ้งหัวหน้าตามตรงถึงปัญหา และขอขยายเวลาพร้อมแนวทางแก้ไข", score: 3 }
+                ]
+            },
+            {
+                id: 11, category: 3, categoryName: "หมวดที่ 3: จริยธรรมบนโลกออนไลน์และเทคโนโลยี",
+                text: "บนโลกออนไลน์ มีกระแสดราม่ารุมประณามใส่ร้ายคน ๆ หนึ่ง โดยที่ยังไม่มีหลักฐานแน่ชัดว่าเขาผิดจริงหรือไม่",
+                options: [
+                    { key: "ก", text: "ร่วมผสมโรงเข้าไปด่าทอ คอมเมนต์แชร์ต่อทันทีตามกระแสสะใจ", score: 1 },
+                    { key: "ข", text: "กดไลก์หรือติดตามดูห่าง ๆ แอบสะใจลึก ๆ แต่ไม่แสดงตัว", score: 2 },
+                    { key: "ค", text: "ตั้งสติ ไม่นิ่งเฉยต่อ Cyberbullying ไม่กดไลก์ไม่แชร์ และเตือนสติคนรอบข้างให้รอความจริง", score: 3 }
+                ]
+            },
+            {
+                id: 12, category: 3, categoryName: "หมวดที่ 3: จริยธรรมบนโลกออนไลน์และเทคโนโลยี",
+                text: "คุณพบช่องโหว่ของระบบแอปพลิเคชันซื้อของออนไลน์ที่ทำให้คุณสามารถกดสั่งซื้อสินค้าได้ฟรีโดยระบบไม่ตัดเงิน",
+                options: [
+                    { key: "ก", text: "รีบสั่งซื้อของจำนวนมากทันที และบอกให้เพื่อน ๆ รีบมาโกยผลประโยชน์", score: 1 },
+                    { key: "ข", text: "ลองสั่งของชิ้นเล็ก ๆ ดูสักชิ้น ถ้าไม่มีปัญหาอะไรก็ปล่อยผ่านไป ไม่แจ้งระบบ", score: 2 },
+                    { key: "ค", text: "ไม่กดสั่งซื้อ และรีบแจ้งฝ่ายสนับสนุนของแอปพลิเคชันให้แก้ไขช่องโหว่นั้นทันที", score: 3 }
+                ]
+            },
+            {
+                id: 13, category: 3, categoryName: "หมวดที่ 3: จริยธรรมบนโลกออนไลน์และเทคโนโลยี",
+                text: "การใช้ AI (Artificial Intelligence) ในการช่วยคิดวิเคราะห์หรือทำงานสร้างสรรค์ของคุณ",
+                options: [
+                    { key: "ก", text: "ให้ AI ทำงานให้ทั้งหมด 100% แล้วก๊อปปี้ไปส่งโดยอ้างว่าเป็นฝีมือตัวเองเพียว ๆ", score: 1 },
+                    { key: "ข", text: "ใช้ AI ช่วยทำ แต่ปรับแต่งเล็กน้อยเพื่อหลบเลี่ยงระบบตรวจจับการลอกเลียนแบบ", score: 2 },
+                    { key: "ค", text: "ใช้ AI เป็นเครื่องมือช่วยระดมสมองและต่อยอด แต่แก่นความคิดและการตรวจสอบความถูกต้องยังเป็นของตัวเอง", score: 3 }
+                ]
+            },
+            {
+                id: 14, category: 3, categoryName: "หมวดที่ 3: จริยธรรมบนโลกออนไลน์และเทคโนโลยี",
+                text: "คุณบังเอิญไปเห็นภาพหลุดหรือข้อมูลส่วนบุคคลที่น่าอับอายของคนที่ไม่ชอบหน้าในกลุ่มแชทลับ",
+                options: [
+                    { key: "ก", text: "เซฟรูปเก็บไว้และส่งต่อให้คนอื่นดูเพื่อทำลายชื่อเสียงของเขา", score: 1 },
+                    { key: "ข", text: "นั่งดูด้วยความสะใจ แต่ไม่ส่งต่อให้ใคร", score: 2 },
+                    { key: "ค", text: "ลบแชทนั้นทิ้งทันที และตักเตือนคนในกลุ่มว่ากำลังละเมิดสิทธิและความเป็นส่วนตัวของผู้อื่น", score: 3 }
+                ]
+            },
+            {
+                id: 15, category: 3, categoryName: "หมวดที่ 3: จริยธรรมบนโลกออนไลน์และเทคโนโลยี",
+                text: "มีการแชร์ข่าวสารที่ดูน่าตื่นตระหนกแต่อาจเป็นข่าวปลอม (Fake News) เข้ามาในกลุ่มไลน์ครอบครัว",
+                options: [
+                    { key: "ก", text: "กดแชร์ต่อเตือนเพื่อนในกลุ่มอื่นทันทีโดยไม่ตรวจสอบเพราะกลัวตกกระแส", score: 1 },
+                    { key: "ข", text: "อ่านแล้วปล่อยผ่านไป ไม่คิดจะเช็คความถูกต้องเพราะคิดว่าไม่ใช่เรื่องของตน", score: 2 },
+                    { key: "ค", text: "ตรวจสอบแหล่งที่มาจากเว็บไซต์ที่น่าเชื่อถือก่อน แล้วแจ้งเตือนคนในกลุ่มหากพบว่าเป็นข่าวปลอม", score: 3 }
+                ]
+            },
+            {
+                id: 16, category: 4, categoryName: "หมวดที่ 4: ความรับผิดชอบต่อสังคมและพลเมืองโลก",
+                text: "คุณอยู่บนรถโดยสารสาธารณะที่คนแน่นมาก มีผู้สูงอายุหรือหญิงมีครรภ์เดินขึ้นมาตรงหน้าคุณ",
+                options: [
+                    { key: "ก", text: "แกล้งหลับหรือหยิบโทรศัพท์ขึ้นมาดู เพื่อจะได้ไม่ต้องลุกเสียสละที่นั่ง", score: 1 },
+                    { key: "ข", text: "รอดูว่ามีคนอื่นลุกไหม ถ้าไม่มีใครลุกและคนเริ่มมอง ค่อยลุกแบบเสียไม่ได้", score: 2 },
+                    { key: "ค", text: "ลุกเสียสละที่นั่งให้ทันทีด้วยความเต็มใจและเห็นอกเห็นใจ (Empathy) โดยไม่ต้องรอให้ใครบอก", score: 3 }
+                ]
+            },
+            {
+                id: 17, category: 4, categoryName: "หมวดที่ 4: ความรับผิดชอบต่อสังคมและพลเมืองโลก",
+                text: "ในสังคมปัจจุบันที่มีความหลากหลายทางเพศ ชาติพันธุ์ และวัฒนธรรม คุณได้ยินคนรอบข้างพูดเหยียดหรือตลกขบขันกลุ่มคนเหล่านี้",
+                options: [
+                    { key: "ก", text: "หัวเราะเออออตามไปด้วยเพื่อความสนุกสนานและเข้าพวก", score: 1 },
+                    { key: "ข", text: "นั่งฟังเงียบ ๆ ไม่แสดงความเห็นเพราะไม่อยากขัดคอใคร", score: 2 },
+                    { key: "ค", text: "ไม่ขำด้วย และแสดงจุดยืนอย่างสุภาพว่าเราควรเคารพในความหลากหลายของเพื่อนมนุษย์ (Respect for Diversity)", score: 3 }
+                ]
+            },
+            {
+                id: 18, category: 4, categoryName: "หมวดที่ 4: ความรับผิดชอบต่อสังคมและพลเมืองโลก",
+                text: "เมื่อเกิดวิกฤตหรือภัยพิบัติในสังคม และมีการขอความช่วยเหลือ/รับบริจาคตามกำลัง",
+                options: [
+                    { key: "ก", text: "มองว่าเป็นหน้าที่ของรัฐบาล คนพวกนั้นดวงไม่ดีเอง ไม่เกี่ยวกับเรา", score: 1 },
+                    { key: "ข", text: "บริจาคเฉพาะงานที่ได้หน้า ได้รับเกียรติบัตร หรือได้ประโยชน์ทางภาษีเท่านั้น", score: 2 },
+                    { key: "ค", text: "ร่วมช่วยเหลือตามกำลังที่สมควรเพราะตระหนักในความรับผิดชอบต่อส่วนรวม (Social Responsibility)", score: 3 }
+                ]
+            },
+            {
+                id: 19, category: 4, categoryName: "หมวดที่ 4: ความรับผิดชอบต่อสังคมและพลเมืองโลก",
+                text: "เมื่อคุณเห็นคนในสังคมมีความเห็นต่างทางการเมืองหรือความเชื่อทางศาสนาอย่างรุนแรงกับคุณ",
+                options: [
+                    { key: "ก", text: "มองว่าเขาเป็นคนโง่/คนเลว และใช้ถ้อยคำรุนแรงโจมตีเพื่อเอาชนะ", score: 1 },
+                    { key: "ข", text: "บล็อกหรือตัดความสัมพันธ์กับคนเหล่านั้นไปเลย ไม่อยากรับรู้", score: 2 },
+                    { key: "ค", text: "รับฟังด้วยความอดทนอดกลั้น (Tolerance) ยอมรับว่ามนุษย์มีบริบทสัมพัทธ์ที่หล่อหลอมมาต่างกัน โดยไม่ทำลายมิตรภาพ", score: 3 }
+                ]
+            },
+            {
+                id: 20, category: 4, categoryName: "หมวดที่ 4: ความรับผิดชอบต่อสังคมและพลเมืองโลก",
+                text: "ในการเข้าร่วมประชุม สัมมนา หรือกิจกรรมกลุ่มของสังคม/องค์กร",
+                options: [
+                    { key: "ก", text: "เข้าสาย กลับก่อน แอบเล่นมือถือตลอดเวลา ไม่สนใจส่งพลังร่วม", score: 1 },
+                    { key: "ข", text: "มาตรงเวลาแต่เน้นนั่งเงียบ ๆ ทำตามสั่งไปที ไม่เสนอไอเดียอะไรเพื่อความเซฟ", score: 2 },
+                    { key: "ค", text: "มีส่วนร่วมอย่างกระตือรือร้น (Active Citizen) เคารพเวลา และทำหน้าที่ของตนเพื่อประโยชน์สูงสุดของกลุ่ม", score: 3 }
+                ]
+            }
+        ];
+
+        // State Variables
+        let currentQuestionIdx = 0;
+        let selectedAnswers = Array(questions.length).fill(null);
+        let userName = "";
+
+        // Elements
+        const stepIntro = document.getElementById('step-intro');
+        const stepQuiz = document.getElementById('step-quiz');
+        const stepResult = document.getElementById('step-result');
+        const headerProgress = document.getElementById('header-progress');
+        const headerProgressText = document.getElementById('header-progress-text');
+        const headerProgressBar = document.getElementById('header-progress-bar');
+        const inputUsername = document.getElementById('username');
+        const dbIndicator = document.getElementById('db-indicator');
+        const dbIndicatorMobile = document.getElementById('db-indicator-mobile');
+
+        // Setup Event Listeners on load
+        window.addEventListener('load', () => {
+            // Set Date
+            const d = new Date();
+            const thaiMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+            document.getElementById('cert-date').innerText = `${d.getDate()} ${thaiMonths[d.getMonth()]} ${d.getFullYear() + 543}`;
+
+            // Initialize Authentication (Firebase Rule 3)
+            initializeDatabaseAuth();
+
+            // Bind triggers
+            document.getElementById('btn-start').onclick = startAssessment;
+            document.getElementById('btn-prev').onclick = prevQuestion;
+            document.getElementById('btn-next').onclick = nextQuestion;
+            document.getElementById('btn-scroll-cert').onclick = scrollToCertificate;
+            document.getElementById('btn-reset').onclick = resetAssessment;
+            document.getElementById('btn-print').onclick = printCertificate;
+        });
+
+        // RULE 3 Implementation: Authentic before query
+        async function initializeDatabaseAuth() {
+            if (!isFirebaseAvailable) {
+                setDbIndicatorOffline();
+                return;
+            }
+
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        setDbIndicatorOnline();
+                        loadGlobalScoreboard(); // Load current database metrics
+                    } else {
+                        setDbIndicatorOffline();
+                    }
+                });
+            } catch (err) {
+                console.error("Auth Failure:", err);
+                setDbIndicatorOffline();
+            }
+        }
+
+        function setDbIndicatorOnline() {
+            const greenLight = `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span> <span class="text-emerald-600">เชื่อมโยง Cloud คลังข้อมูลแล้ว</span>`;
+            dbIndicator.innerHTML = greenLight;
+            dbIndicator.classList.remove('hidden');
+            dbIndicatorMobile.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live`;
+        }
+
+        function setDbIndicatorOffline() {
+            const grayLight = `<span class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span> <span class="text-slate-500">โหมดท้องถิ่น (ไม่ได้ต่อเน็ต)</span>`;
+            dbIndicator.innerHTML = grayLight;
+            dbIndicator.classList.remove('hidden');
+            dbIndicatorMobile.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Local`;
+        }
+
+        function startAssessment() {
+            userName = inputUsername.value.trim() || "ผู้ร่วมทดสอบคุณธรรม";
+            
+            stepIntro.classList.add('hidden');
+            stepQuiz.classList.remove('hidden');
+            headerProgress.classList.remove('hidden');
+            headerProgress.classList.add('flex');
+
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentQuestionIdx = idx;
+            const q = questions[idx];
+
+            document.getElementById('category-badge').innerText = q.categoryName;
+            document.getElementById('progress-indicator').innerText = `${idx + 1} / ${questions.length}`;
+            document.getElementById('question-text').innerText = `${q.id}. ${q.text}`;
+
+            headerProgressText.innerText = `ข้อ ${idx + 1} / ${questions.length}`;
+            headerProgressBar.style.width = `${((idx + 1) / questions.length) * 100}%`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const isSelected = selectedAnswers[idx] === opt.score;
+                const choiceBtn = document.createElement('button');
+                
+                choiceBtn.className = `w-full text-left p-4 rounded-xl border-2 transition-all duration-200 flex items-start gap-4 ${
+                    isSelected 
+                    ? 'border-indigo-600 bg-indigo-50/50 shadow-sm ring-1 ring-indigo-500' 
+                    : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                }`;
+
+                let labelBg = 'bg-slate-100 text-slate-600';
+                if (opt.key === 'ก') labelBg = isSelected ? 'bg-rose-500 text-white' : 'bg-rose-50 text-rose-600';
+                if (opt.key === 'ข') labelBg = isSelected ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-600';
+                if (opt.key === 'ค') labelBg = isSelected ? 'bg-emerald-500 text-white' : 'bg-emerald-50 text-emerald-600';
+
+                choiceBtn.innerHTML = `
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${labelBg}">
+                        ${opt.key}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-700 leading-relaxed pt-0.5">${opt.text}</span>
+                `;
+
+                choiceBtn.onclick = () => selectOption(idx, opt.score);
+                optionsContainer.appendChild(choiceBtn);
+            });
+
+            document.getElementById('btn-prev').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next');
+            if (idx === questions.length - 1) {
+                nextBtn.innerHTML = `
+                    <span>ส่งคำตอบ</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                `;
+            } else {
+                nextBtn.innerHTML = `
+                    <span>ถัดไป</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                `;
+            }
+        }
+
+        function selectOption(qIdx, score) {
+            selectedAnswers[qIdx] = score;
+            loadQuestion(qIdx);
+
+            setTimeout(() => {
+                if (qIdx < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 300);
+        }
+
+        function nextQuestion() {
+            if (selectedAnswers[currentQuestionIdx] === null) {
+                showCustomWarning("โปรดเลือกคำตอบก่อนไปข้อถัดไป");
+                return;
+            }
+
+            if (currentQuestionIdx < questions.length - 1) {
+                loadQuestion(currentQuestionIdx + 1);
+            } else {
+                finishAssessment();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                loadQuestion(currentQuestionIdx - 1);
+            }
+        }
+
+        async function finishAssessment() {
+            const unansweredIdx = selectedAnswers.indexOf(null);
+            if (unansweredIdx !== -1) {
+                showCustomWarning(`มีข้อที่คุณยังไม่ได้ตอบ กรุณาตอบให้ครบทุกข้อ (เริ่มจากข้อที่ ${unansweredIdx + 1})`);
+                loadQuestion(unansweredIdx);
+                return;
+            }
+
+            const totalScore = selectedAnswers.reduce((sum, score) => sum + score, 0);
+
+            // Calculate Dimension Metrics
+            let dim1 = 0, dim2 = 0, dim3 = 0, dim4 = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const score = selectedAnswers[i];
+                if (i < 5) dim1 += score;
+                else if (i < 10) dim2 += score;
+                else if (i < 15) dim3 += score;
+                else dim4 += score;
+            }
+
+            // Save assessment results asynchronously to Cloud Storage (Firebase Rules 1 & 3 adhered)
+            if (isFirebaseAvailable && auth && auth.currentUser) {
+                try {
+                    // RULE 1: Collection reference strict structure
+                    const collectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'assessments');
+                    await addDoc(collectionRef, {
+                        name: userName,
+                        totalScore: totalScore,
+                        dimensions: { dim1, dim2, dim3, dim4 },
+                        persona: getSimplePersonaTitle(totalScore),
+                        timestamp: new Date().toISOString()
+                    });
+                } catch (e) {
+                    console.error("Cloud saving failed:", e);
+                }
+            }
+
+            // Render Results GUI
+            document.getElementById('score-text').innerText = totalScore;
+            document.getElementById('result-username-text').innerText = userName;
+
+            // Gauge Circle progress bar
+            const circle = document.getElementById('score-gauge-ring');
+            const circumference = 2 * Math.PI * 40;
+            const percent = ((totalScore - 20) / 40);
+            const offset = circumference - (percent * circumference);
+            circle.style.strokeDashoffset = offset;
+
+            animateProgressBar('dim-bar-1', 'dim-score-1', dim1);
+            animateProgressBar('dim-bar-2', 'dim-score-2', dim2);
+            animateProgressBar('dim-bar-3', 'dim-score-3', dim3);
+            animateProgressBar('dim-bar-4', 'dim-score-4', dim4);
+
+            let personaBadge = "";
+            let personaDesc = "";
+            let personaAdvice = "";
+            let barColorClass = "bg-slate-500";
+            let strokeColor = "#6b7280";
+
+            if (totalScore >= 20 && totalScore <= 35) {
+                personaBadge = `<span class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">🏃💨 สาย "เน้นเอาตัวรอด" (Survival Mode)</span>`;
+                personaDesc = `ตอนนี้คุณมักจะเลือกเอาความสะดวกสบาย ความอยู่รอด หรือประโยชน์ส่วนตัวมาก่อนสิ่งอื่น ในสังคมที่ต้องแข่งขันกันสูง บางทีคุณเลยเผลอปล่อยผ่านเรื่องที่ไม่ถูกต้องไปบ้าง หรือจะเลือกทำดีเฉพาะตอนที่มีคนคอยมองอยู่ (ทำเพราะกลัวโดนตำหนิหรือกลัวผิดกฎเกณฑ์)`;
+                personaAdvice = `ลองฝึก “ใจเขาใจเรา” มองในมุมของคนอื่นให้บ่อยขึ้นอีกนิดครับ การเริ่มรับผิดชอบสังคมจากเรื่องเล็ก ๆ รอบตัว ไม่เพียงแต่จะช่วยให้คนรอบข้างรักคุณมากขึ้น แต่ยังช่วยสร้างความภูมิใจลึก ๆ ในใจให้ตัวคุณเองด้วยนะ`;
+                barColorClass = "bg-gradient-to-r from-rose-500 to-orange-500";
+                strokeColor = "#f43f5e";
+            } else if (totalScore >= 36 && totalScore <= 48) {
+                personaBadge = `<span class="bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">🌊🧭 สาย "ยืดหยุ่นตามน้ำ" (Situational Ethics)</span>`;
+                personaDesc = `คุณเป็นคนจิตใจดีคนหนึ่งเลย รู้ว่าอะไรถูกอะไรผิดและอยากทำสิ่งที่ดี แต่พฤติกรรมของคุณมักจะแปรผันไปตามสถานการณ์ ค่านิยมของกลุ่มเพื่อน หรือยุคสมัย บางครั้งเวลาที่จำเป็นต้องทำเรื่องไม่ค่อยถูกต้อง คุณก็มักจะมีเหตุผลดี ๆ มาอธิบายให้ตัวเองรู้สึกผิดน้อยลง (หรือที่เรียกว่าการหาข้ออ้างให้ตัวเองสบายใจ)`;
+                personaAdvice = `คุณคือพลังขับเคลื่อนที่ดีของสังคมอยู่แล้วครับ แต่ถ้าเพิ่ม "ความกล้า" ที่จะยืนหยัดในสิ่งที่ถูกต้อง แม้ในยามที่อยู่คนเดียวในที่ลับตาคน ไม่มีใครเห็น คุณจะกลายเป็นคนที่น่าเชื่อถือ น่าเคารพนับถือ และเป็นที่พึ่งพาของคนรอบข้างได้อย่างเท่ ๆ เลยครับ`;
+                barColorClass = "bg-gradient-to-r from-amber-500 to-yellow-500";
+                strokeColor = "#f59e0b";
+            } else {
+                personaBadge = `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">🌟🛡️ สาย "ทองแท้ไม่กลัวไฟ" (Ethical Beacon)</span>`;
+                personaDesc = `ขอยกนิ้วให้เลยครับ! คุณมีโครงสร้างคุณธรรมที่หนักแน่นและสมบูรณ์มาก คือ "รู้ว่าอะไรดี-รู้สึกอยากทำดี-และลงมือทำดีจริง ๆ" เสียงเตือนใจของคุณตื่นรู้อยู่ตลอดเวลา คุณยึดมั่นในความซื่อสัตย์ ความโปร่งใส และเคารพสิทธิ์ของเพื่อนมนุษย์เป็นมาตรฐานหลักในชีวิต ไม่ว่าจะอยู่ต่อหน้าหรือลับหลังก็เป็นคนตรงไปตรงมา เป็นพลเมืองคุณภาพที่สังคมยุคนี้ต้องการตัวที่สุด`;
+                personaAdvice = `รักษาความดีงามและความเป็น "พวงมาลัยควบคุมสังคม” นี้ไว้ครับ ด้วยความที่คุณเป็นคนเข้าใจโลกและโอบอ้อมอารี หากคุณนำหลักการนี้ไปส่งต่อผ่านการเป็นแบบอย่างที่ดีในการทำงาน หรือการใช้ชีวิต คุณจะช่วยสร้างบรรยากาศที่ร่มเย็น น่าอยู่ และปลอดภัยให้กับคนรอบข้างและองค์กรได้อีกมหาศาลครับ!`;
+                barColorClass = "bg-gradient-to-r from-emerald-500 to-indigo-500";
+                strokeColor = "#10b981";
+            }
+
+            document.getElementById('persona-badge-el').innerHTML = personaBadge;
+            document.getElementById('persona-description').innerText = personaDesc;
+            document.getElementById('persona-advice').innerText = personaAdvice;
+            
+            const resultBarColor = document.getElementById('result-bar-color');
+            resultBarColor.className = `absolute top-0 left-0 w-full h-2 ${barColorClass}`;
+            circle.style.stroke = strokeColor;
+
+            // Certificate Details setup
+            document.getElementById('cert-name').innerText = userName;
+            document.getElementById('cert-persona').innerText = getSimplePersonaTitle(totalScore);
+            document.getElementById('cert-score').innerText = `${totalScore} / 60`;
+
+            // Transition pages
+            stepQuiz.classList.add('hidden');
+            headerProgress.classList.add('hidden');
+            headerProgress.classList.remove('flex');
+            stepResult.classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Refresh scoreboard calculations with newly updated data
+            loadGlobalScoreboard();
+        }
+
+        // RULE 2: No Complex Queries. Fetch all data and process/sort locally in JS memory.
+        async function loadGlobalScoreboard() {
+            if (!isFirebaseAvailable || !auth || !auth.currentUser) {
+                renderMockScoreboard();
+                return;
+            }
+
+            try {
+                // RULE 1: Consistent path structures
+                const collectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'assessments');
+                const querySnapshot = await getDocs(collectionRef);
+                const results = [];
+                
+                querySnapshot.forEach(doc => {
+                    results.push(doc.data());
+                });
+
+                const totalCount = results.length;
+                if (totalCount === 0) {
+                    renderMockScoreboard();
+                    return;
+                }
+
+                // Compute aggregates
+                let totalScoreSum = 0;
+                let survivalCount = 0;
+                let situationalCount = 0;
+                let beaconCount = 0;
+
+                results.forEach(item => {
+                    totalScoreSum += item.totalScore;
+                    if (item.totalScore <= 35) survivalCount++;
+                    else if (item.totalScore <= 48) situationalCount++;
+                    else beaconCount++;
+                });
+
+                const avgScore = (totalScoreSum / totalCount).toFixed(1);
+                const survivalPct = ((survivalCount / totalCount) * 100).toFixed(0);
+                const situationalPct = ((situationalCount / totalCount) * 100).toFixed(0);
+                const beaconPct = ((beaconCount / totalCount) * 100).toFixed(0);
+
+                // Update Overview Metrics
+                document.getElementById('stats-total-users').innerText = totalCount;
+                document.getElementById('stats-avg-score').innerText = avgScore;
+
+                // Update Progress bars
+                document.getElementById('stats-survival-bar').style.width = `${survivalPct}%`;
+                document.getElementById('stats-survival-text').innerText = `${survivalCount} คน (${survivalPct}%)`;
+
+                document.getElementById('stats-situational-bar').style.width = `${situationalPct}%`;
+                document.getElementById('stats-situational-text').innerText = `${situationalCount} คน (${situationalPct}%)`;
+
+                document.getElementById('stats-beacon-bar').style.width = `${beaconPct}%`;
+                document.getElementById('stats-beacon-text').innerText = `${beaconCount} คน (${beaconPct}%)`;
+
+                // Sort results by timestamp desc and render 5 recent in-memory (RULE 2 compliance)
+                const sortedRecent = results.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 5);
+                
+                const listContainer = document.getElementById('stats-recent-list');
+                listContainer.innerHTML = '';
+                
+                sortedRecent.forEach(item => {
+                    const cleanDate = new Date(item.timestamp).toLocaleDateString('th-TH', {day: 'numeric', month: 'short', year: '2-digit'});
+                    const cleanPersona = item.persona.replace(/"/g, ''); // strip string quotes
+                    
+                    const row = document.createElement('div');
+                    row.className = "flex justify-between items-center p-3 bg-slate-50 border border-slate-100 rounded-xl hover:bg-slate-100/50 transition-colors";
+                    row.innerHTML = `
+                        <div class="flex flex-col text-left">
+                            <span class="font-bold text-slate-800 text-sm font-kanit">${item.name}</span>
+                            <span class="text-[10px] text-slate-400 font-medium">${cleanDate}</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="hidden sm:inline text-xs text-slate-500 font-medium">${cleanPersona}</span>
+                            <span class="text-xs font-bold font-kanit bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full">${item.totalScore} คะแนน</span>
+                        </div>
+                    `;
+                    listContainer.appendChild(row);
+                });
+
+            } catch (err) {
+                console.error("Scoreboard calculation failure:", err);
+                renderMockScoreboard();
+            }
+        }
+
+        // Mock Fallback when Firebase is not connected
+        function renderMockScoreboard() {
+            document.getElementById('stats-total-users').innerText = "1";
+            document.getElementById('stats-avg-score').innerText = "42.0";
+            document.getElementById('stats-survival-bar').style.width = "0%";
+            document.getElementById('stats-survival-text').innerText = "0 คน (0%)";
+            document.getElementById('stats-situational-bar').style.width = "100%";
+            document.getElementById('stats-situational-text').innerText = "1 คน (100%)";
+            document.getElementById('stats-beacon-bar').style.width = "0%";
+            document.getElementById('stats-beacon-text').innerText = "0 คน (0%)";
+
+            const listContainer = document.getElementById('stats-recent-list');
+            listContainer.innerHTML = `
+                <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-center text-xs text-slate-400">
+                    ข้อมูลผู้ใช้จำลอง (ออฟไลน์) - ข้อมูลจริงจะบันทึกอัตโนมัติเมื่อออนไลน์ผ่านเน็ต
+                </div>
+            `;
+        }
+
+        function animateProgressBar(barId, textId, score) {
+            const bar = document.getElementById(barId);
+            const text = document.getElementById(textId);
+            const percent = (score / 15) * 100;
+            text.innerText = `${score} / 15 คะแนน`;
+            setTimeout(() => {
+                bar.style.width = `${percent}%`;
+            }, 100);
+        }
+
+        function getSimplePersonaTitle(score) {
+            if (score <= 35) return `สาย "เน้นเอาตัวรอด" (Survival Mode)`;
+            if (score <= 48) return `สาย "ยืดหยุ่นตามน้ำ" (Situational Ethics)`;
+            return `สาย "ทองแท้ไม่กลัวไฟ" (Ethical Beacon)`;
+        }
+
+        function resetAssessment() {
+            currentQuestionIdx = 0;
+            selectedAnswers = Array(questions.length).fill(null);
+            
+            const circle = document.getElementById('score-gauge-ring');
+            circle.style.strokeDashoffset = "251.2";
+
+            stepResult.classList.add('hidden');
+            stepIntro.classList.remove('hidden');
+            inputUsername.value = "";
+        }
+
+        function scrollToCertificate() {
+            const el = document.getElementById('certificate-section');
+            el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        function showCustomWarning(message) {
+            const warningEl = document.createElement('div');
+            warningEl.className = "fixed bottom-5 right-5 bg-slate-900 text-white font-kanit text-sm px-5 py-3 rounded-xl shadow-2xl border border-slate-700/50 z-50 animate-bounce flex items-center gap-2.5";
+            warningEl.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(warningEl);
+            setTimeout(() => {
+                warningEl.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
